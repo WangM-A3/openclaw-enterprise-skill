@@ -12,21 +12,36 @@ metadata:
     category: "enterprise"
     tags: ["agent", "enterprise", "automation", "multi-agent", "langchain"]
 pricing:
+  free:
+    price: 0
+    currency: CNY
+    period: month
+    features: ["单用户", "13个专业Agent", "幕僚长调度", "基础记忆系统", "100次API/月"]
   basic:
-    price: 99
-    currency: CNY
-    period: month
-    features: ["单用户", "13个专业Agent", "幕僚长调度", "基础记忆系统"]
-  team:
-    price: 299
-    currency: CNY
-    period: month
-    features: ["5用户", "13个专业Agent", "团队协作", "共享记忆库", "成本追踪"]
-  enterprise:
     price: 999
     currency: CNY
     period: month
-    features: ["无限用户", "私有部署", "定制开发", "专属技术支持", "SLA保障"]
+    features: ["单用户", "13个专业Agent", "幕僚长调度", "基础记忆系统", "1000次API/月"]
+  advanced:
+    price: 1999
+    currency: CNY
+    period: month
+    features: ["3用户", "13个专业Agent", "共享记忆库", "成本追踪", "3000次API/月", "优先支持"]
+  team:
+    price: 2999
+    currency: CNY
+    period: month
+    features: ["5用户", "13个专业Agent", "团队协作", "共享记忆库", "成本追踪", "5000次API/月"]
+  flagship:
+    price: 5999
+    currency: CNY
+    period: month
+    features: ["20用户", "13个专业Agent+定制Agent", "私有部署支持", "共享记忆库", "50000次API/月", "专属支持", "SLA保障"]
+  enterprise:
+    price: 9999
+    currency: CNY
+    period: month
+    features: ["无限用户", "私有部署", "定制开发", "专属技术支持", "SLA保障", "无限API", "审计日志"]
   custom:
     price: 9999
     currency: CNY
@@ -62,6 +77,89 @@ pricing:
 | 🤝 **HRManager** | 人力资源、团队管理 |
 | 📦 **Operations** | 运营支持、流程优化 |
 | 🚀 **Innovator** | 创新方案、头脑风暴 |
+
+### 🎨 Designer Agent（图片生成）
+
+Designer Agent 由 Coze CLI 提供图片生成能力，适用于海报、插画、封面、UI 视觉等设计创作场景。
+
+#### 能力范围
+- **文生图**：根据自然语言提示词生成图片
+- **多风格支持**：写实、插画、动漫、UI 设计等
+- **高分辨率输出**：通过 Coze 平台生成，可上传获得在线链接
+
+#### 前置依赖
+- Coze CLI 已安装：`npm install -g @coze/coding-cli`
+- Coze 账号已完成 OAuth 授权登录
+
+#### 图片生成标准工作流
+
+**Step 1: 检查认证状态**
+```bash
+coze auth status
+```
+若返回 `[Auth] No API token found`，执行 Step 2；已授权则跳至 Step 3。
+
+**Step 2: OAuth 授权（如需）**
+```bash
+coze auth login 2>&1
+```
+从输出中提取授权链接（格式：`https://www.coze.cn/oauth/device-activation?user_code=XXX-XXX-XXX`），立即将链接返回给用户，**不要阻塞等待**。用户完成授权后再继续。
+
+**Step 3: 生成图片**
+```bash
+coze generate image "详细的图片描述" --format json
+```
+> 图片默认保存到当前工作目录，文件名在返回结果中确认。
+
+**Step 4: 定位生成文件**
+```bash
+ls -t *.png *.jpg *.jpeg *.webp 2>/dev/null | head -1
+```
+或从 Step 3 的 JSON 输出中获取文件名。
+
+**Step 5: 上传获取在线链接**
+```bash
+coze file upload <生成的文件路径> --format json
+```
+
+**Step 6: 返回结果给用户**
+将 `coze file upload` 返回的 `url` 字段作为最终交付物返回。**不要返回本地路径**。
+
+#### 典型命令模板
+
+```bash
+# 1. 检查认证
+coze auth status
+
+# 2. 未授权则获取授权链接（立即发给用户）
+coze auth login 2>&1
+
+# 3. 生成图片
+coze generate image "A modern tech startup office, minimalist design, natural lighting, photorealistic" --format json
+
+# 4. 定位文件（从输出 JSON 中获取文件名）
+ls -t *.png | head -1
+
+# 5. 上传
+coze file upload ./generated-image.png --format json
+
+# 6. 返回 upload 结果中的 url 给用户
+```
+
+#### 注意事项
+- **图片生成不需要 `--output-path`**：与音频不同，`coze generate image` 默认保存到当前目录，无需手动指定输出路径。
+- **必须上传才能交付**：直接返回本地路径对用户不可访问，必须经由 `coze file upload` 获取在线 URL。
+- **OAuth 授权不能阻塞**：`coze auth login` 必须立即提取链接并返回用户，设备码有效期仅 5 分钟。
+- **组织/空间上下文**：若遇权限错误，执行 `coze organization list` → `coze space list` → 切换到正确的 org/space。
+- **文件命名**：生成图片的文件名由 Coze CLI 自动生成，可通过 `ls -t` 按时间排序快速定位最新文件。
+
+#### 错误处理
+| 错误 | 原因 | 修正 |
+|------|------|------|
+| `[Auth] No API token found` | 未登录 | 执行 `coze auth login` 并返回授权链接给用户 |
+| `No permission` | 组织/空间上下文不对 | `coze organization list` + `coze space list` 切换 |
+| 本地路径发给用户 | 跳过上传步骤 | 必须执行 `coze file upload` 后返回 `url` |
+| 图片为空/未生成 | `--output-path` 误用 | 图片命令不需要该参数，重新执行 |
 
 ### 企业级特性
 - **记忆系统**: 短期对话记忆 + 长期知识存储
@@ -264,6 +362,11 @@ long_term:
 - [API 文档](http://localhost:8080/docs)
 
 ## 📜 版本历史
+
+### v1.1.0 (2026-04-10)
+- 新增 Designer Agent 完整集成方案
+- 基于 Coze CLI `coze generate image` + `coze file upload` 实现图片生成能力
+- 包含 6 步标准工作流、OAuth 授权处理、错误处理表
 
 ### v1.0.0 (2026-04-08)
 - 首次发布
