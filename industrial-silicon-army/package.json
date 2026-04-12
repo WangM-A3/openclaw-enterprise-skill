@@ -1,0 +1,106 @@
+{
+  "name": "@cloudtrip/industrial-silicon-army",
+  "version": "1.0.0",
+  "displayName": "产业互联网硅基军团",
+  "displayNameEn": "Industrial Silicon Army",
+  "description": "面向制造业的Multi-Agent AI运营系统，1个幕僚长+20个专业Agent，覆盖采购/生产/研发/销售/财务/合规全链路",
+  "descriptionEn": "Multi-Agent AI Operations Platform for Manufacturing — 1 ChiefOfStaff + 20 specialized agents covering procurement, production, R&D, sales, finance & compliance.",
+  "emoji": "🏭",
+  "category": "industrial-ai",
+  "tags": [
+    "industrial",
+    "manufacturing",
+    "multi-agent",
+    "erp",
+    "scm",
+    "supply-chain",
+    "plastics",
+    "china",
+    "made-in-china"
+  ],
+  "author": {
+    "name": "LookingPlas × 云旅智能体超市",
+    "email": "support@cloudtrip.ai",
+    "website": "https://cloudtrip.ai",
+    "github": "https://github.com/cloudtrip-ai"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cloudtrip-ai/industrial-silicon-army"
+  },
+  "keywords": [
+    "manufacturing",
+    "industrial-ai",
+    "multi-agent",
+    "erp",
+    "supply-chain",
+    "procurement",
+    "production",
+    "china-manufacturing"
+  ],
+  "pricing": {
+    "basic": {
+      "price": 299,
+      "currency": "CNY",
+      "period": "month",
+      "features": [
+        "10个核心专业Agent",
+        "采购/生产/销售链路",
+        "基础数据看板",
+        "3个并发用户"
+      ]
+    },
+    "professional": {
+      "price": 999,
+      "currency": "CNY",
+      "period": "month",
+      "features": [
+        "全部20个Agent",
+        "全链路覆盖",
+        "API集成",
+        "15个并发用户",
+        "SLA 99.5%"
+      ]
+    },
+    "enterprise": {
+      "price": 9999,
+      "currency": "CNY",
+      "period": "month",
+      "features": [
+        "私有部署",
+        "行业定制Agent",
+        "源码交付",
+        "无限制并发",
+        "SLA 99.9%",
+        "专属行业顾问"
+      ]
+    }
+  },
+  "agents": {
+    "total": 21,
+    "chiefOfStaff": 1,
+    "executors": 20
+  },
+  "requirements": {
+    "python": ">=3.10",
+    "pip": [
+      "httpx>=0.25.0",
+      "fastapi>=0.104.0",
+      "uvicorn>=0.24.0",
+      "langgraph>=0.0.20",
+      "pydantic>=2.0.0"
+    ]
+  },
+  "languages": ["zh-CN", "en-US"],
+  "publishConfig": {
+    "registry": "https://clawhub.ai",
+    "access": "public"
+  },
+  "clawhub": {
+    "agentCount": 21,
+    "version": "1.0.0",
+    "firstPublished": "2026-04-23",
+    "marketplaces": ["clawhub", "xiaping", "openclaw-registry"]
+  }
+}

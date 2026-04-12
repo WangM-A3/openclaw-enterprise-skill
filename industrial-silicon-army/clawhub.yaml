@@ -1,0 +1,74 @@
+# ClawHub Publication Configuration
+# 产业互联网硅基军团 - ClawHub 发布配置
+
+name: industrial-silicon-army
+version: 1.0.0
+type: openclaw-skill
+description: "塑化行业AI助手：20个专业Agent（采购/生产/销售/财务）开箱即用"
+emoji: "🏭"
+
+# Publisher Info
+publisher:
+  name: "LookingPlas × 云旅智能体超市"
+  website: "https://cloudtrip.ai"
+  github: "https://github.com/cloudtrip-ai"
+  contact: "support@cloudtrip.ai"
+
+# Category & Tags
+category: industrial-ai
+tags:
+  - industrial
+  - manufacturing
+  - multi-agent
+  - AI运营
+  - 塑化行业
+  - 智能报价
+  - 库存预警
+  - erp
+  - scm
+  - supply-chain
+  - plastics
+  - china
+
+triggers:
+  - "塑化报价"
+  - "塑料原料采购"
+  - "库存管理"
+  - "生产排产"
+  - "客户跟进"
+  - "供应商比价"
+  - "B2B运营"
+  - "工厂管理"
+  - "ERP集成"
+  - "智能客服"
+
+# Pricing Tiers (must match SKILL.md)
+pricing:
+  basic:
+    price: 299
+    currency: CNY
+    period: month
+    features:
+      - "10个核心专业Agent"
+      - "采购/生产/销售链路"
+      - "基础数据看板"
+      - "3个并发用户"
+  professional:
+    price: 999
+    currency: CNY
+    period: month
+    features:
+      - "全部20个Agent"
+      - "全链路覆盖"
+      - "API集成（ERP/MES/WMS/CRM）"
+      - "15个并发用户"
+      - "SLA 99.5%"
+  enterprise:
+    price: 9999
+    currency: CNY
+    period: month
+    features:
+      - "私有部署"
+      - "行业定制"
+      - "源码交付"
+      - "专属顾问"
