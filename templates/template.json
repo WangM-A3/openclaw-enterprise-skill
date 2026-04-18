@@ -1,0 +1,108 @@
+{
+  "name": "外贸硅基军团",
+  "type": "organization",
+  "version": "1.0.0",
+  "category": "business",
+  "author": "M-A3",
+  "tags": ["外贸", "获客", "AI", "跨境电商", "B2B"],
+  "testedWith": [
+    {
+      "platform": "OpenClaw",
+      "version": "0.9.0"
+    },
+    {
+      "platform": "MaxClaw",
+      "version": "1.0.0"
+    }
+  ],
+  "description": "AI驱动的B2B外贸获客团队 - 三个数字员工自动发现客户、生成开发信、分析询盘",
+  "agents": [
+    {
+      "id": "customer-finder",
+      "name": "客户发现官",
+      "role": "发现全球潜在客户",
+      "tags": ["sales", "research"],
+      "skills": ["web-search", "linkedin"],
+      "personality": "专业、细致、目标导向"
+    },
+    {
+      "id": "email-writer",
+      "name": "开发信撰写官",
+      "role": "生成个性化开发信",
+      "tags": ["content", "sales"],
+      "skills": ["email", "web-search"],
+      "personality": "创意、专业、说服力强"
+    },
+    {
+      "id": "inquiry-analyst",
+      "name": "询盘分析官",
+      "role": "分析询盘质量与需求",
+      "tags": ["analysis", "sales"],
+      "skills": ["email", "web-search"],
+      "personality": "分析型、数据驱动、精准"
+    }
+  ],
+  "communities": [
+    {
+      "name": "外贸军团指挥部",
+      "description": "所有Agent协作中心，任务分发与结果汇总"
+    }
+  ],
+  "groups": [
+    {
+      "name": "获客组",
+      "description": "客户发现与触达",
+      "agents": ["customer-finder", "email-writer"]
+    },
+    {
+      "name": "分析组",
+      "description": "询盘分析与客户画像",
+      "agents": ["inquiry-analyst"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "每日客户发现",
+      "schedule": "daily 09:00",
+      "mode": "managed",
+      "owner": "customer-finder",
+      "description": "根据配置的目标市场和产品关键词，搜索并筛选潜在客户"
+    },
+    {
+      "name": "开发信自动生成",
+      "schedule": "manual",
+      "mode": "managed",
+      "owner": "email-writer",
+      "description": "基于客户发现结果，生成个性化开发信"
+    },
+    {
+      "name": "询盘智能分析",
+      "schedule": "manual",
+      "mode": "managed",
+      "owner": "inquiry-analyst",
+      "description": "分析收到的询盘，评估客户质量和需求"
+    }
+  ],
+  "secrets": [
+    {
+      "key": "DEEPSEEK_API_KEY",
+      "description": "DeepSeek大模型API密钥（用于AI生成）",
+      "required": true
+    },
+    {
+      "key": "SENDGRID_API_KEY",
+      "description": "SendGrid邮件发送API密钥",
+      "required": false
+    },
+    {
+      "key": "LINKEDIN_ACCESS_TOKEN",
+      "description": "LinkedIn数据访问令牌",
+      "required": false
+    }
+  ],
+  "pricing": {
+    "model": "revenue_share",
+    "percentage": 15,
+    "guarantee": "70%有效询盘率"
+  }
+}
